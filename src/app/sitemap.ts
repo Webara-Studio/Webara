@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog',
     '/services',
     '/case-studies',
+    '/case-studies/autech-oome-minerals',
     '/pricing',
     '/privacy-policy',
     '/terms-of-service',

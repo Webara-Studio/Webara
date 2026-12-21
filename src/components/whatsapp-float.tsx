@@ -1,9 +1,19 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+
 const whatsappNumber = '447773754138';
 const whatsappMessage = encodeURIComponent(
   'Hello Webara Studio, I would like to discuss a website or web app project.'
 );
 
 export function WhatsAppFloat() {
+  const pathname = usePathname();
+  // Long-form case studies use their own project CTA.
+  const isCaseStudyRoute =
+    pathname === '/case-studies' || Boolean(pathname?.startsWith('/case-studies/'));
+  if (isCaseStudyRoute) return null;
+
   return (
     <a
       href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
