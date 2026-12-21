@@ -49,11 +49,10 @@ export function HeroSection() {
               <Button size="lg">Start a Project</Button>
             </Link>
             <Link
-              href="#portfolio"
-              onClick={(e) => handleScroll(e, '#portfolio')}
+              href="/services"
             >
               <Button size="lg" variant="secondary">
-                View Our Work
+                Explore services
               </Button>
             </Link>
           </div>

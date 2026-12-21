@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { blogPosts } from '@/lib/blog-posts';
 
-const BASE_URL = 'https://webarastudio.com';
+const BASE_URL = 'https://www.webarastudio.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: string[] = [
@@ -12,8 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/pricing',
     '/privacy-policy',
     '/terms-of-service',
-    '/login',
-    '/signup',
   ];
 
   const staticEntries = staticRoutes.map((route) => ({

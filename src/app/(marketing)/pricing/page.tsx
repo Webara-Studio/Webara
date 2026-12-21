@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   description:
     'Transparent pricing options for SaaS and B2B builds: fixed-scope MVPs, retainers, and profit-share partnerships with shared IP.',
   alternates: {
-    canonical: 'https://webarastudio.com/pricing',
+    canonical: 'https://www.webarastudio.com/pricing',
   },
   openGraph: {
     title: 'Pricing | Webara Studio',
     description:
       'Choose fixed-scope MVPs, retainers, or profit-share partnerships for your SaaS and B2B projects.',
-    url: 'https://webarastudio.com/pricing',
+    url: 'https://www.webarastudio.com/pricing',
     type: 'article',
   },
 };
@@ -125,8 +125,8 @@ export default function PricingPage() {
                   Read build breakdowns
                 </Link>
                 <span className="text-muted-foreground">·</span>
-                <Link href="/#portfolio" className="underline hover:text-primary">
-                  See recent launches
+                <Link href="/case-studies" className="underline hover:text-primary">
+                  Case study publication status
                 </Link>
                 <span className="text-muted-foreground">·</span>
                 <Link href="/services" className="underline hover:text-primary">

@@ -4,7 +4,7 @@ import React from 'react';
 import { NewsletterPopup } from '@/components/newsletter-popup';
 import { WhatsAppFloat } from '@/components/whatsapp-float';
 
-const siteUrl = 'https://webarastudio.com';
+const siteUrl = 'https://www.webarastudio.com';
 
 const websiteJsonLd = {
   '@context': 'https://schema.org',
@@ -13,43 +13,9 @@ const websiteJsonLd = {
   url: siteUrl,
 };
 
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'How does the profit-share pricing work?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You choose how much new digital revenue to share with Webara in exchange for discounts on build costs—up to fully funded projects when partnership depth increases.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you build SaaS and B2B products as well as marketing sites?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. We design and ship SaaS, B2B platforms, and high-converting marketing sites, including AI automations for bookings, support, and ops.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How fast can we launch?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Most MVPs and marketing sites launch within weeks. Timelines depend on scope, but we prioritize fast, collaborative delivery with transparent retainers.',
-      },
-    },
-  ],
-};
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: 'Webara Studio | SaaS & B2B Product Partner',
-    template: '%s | Webara Studio',
-  },
+  title: 'Webara Studio | SaaS & B2B Product Partner',
   description:
     'Webara Studio co-builds SaaS and B2B products with transparent retainers, shared IP, and enterprise delivery—launch faster with a partner who ships.',
   alternates: {
@@ -85,10 +51,6 @@ function StructuredData() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     </>
   );

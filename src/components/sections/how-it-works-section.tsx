@@ -17,8 +17,8 @@ const highlights = [
     icon: Lightbulb,
     title: 'Tailored to Your Business',
     description:
-      'From dog groomers and restaurants to SaaS and agencies, we shape the deal around your growth model. Local example: a grooming studio sharing 20% of online revenue pays £0 for their site.',
-    badge: 'Real Examples',
+      'We agree scope, ownership and any revenue-share structure in writing before work begins. Illustrative terms are not guarantees of cost or outcome.',
+    badge: 'Written terms',
   },
   {
     icon: ShieldCheck,
@@ -52,19 +52,16 @@ export function HowItWorksSection() {
             </p>
             <div className="rounded-lg border border-primary/10 bg-primary/5 p-6 text-sm text-primary dark:text-primary-foreground">
               <strong className="block text-base font-semibold">
-                Real-world example:
+                How commercial terms are set
               </strong>
-              A local dog grooming business partners with Webara, sharing 20% of
-              revenue generated through the new site. They pay nothing upfront,
-              launch with AI appointment scheduling and automated marketing, and
-              both teams grow as bookings flood in. Win–win.
+              Any discount, revenue-share rate, and code/IP terms are documented in the written agreement for each engagement; revenue outcomes are not guaranteed.
             </div>
             <div className="flex flex-wrap gap-4">
               <Button size="lg" asChild>
                 <a href="#contact">Start a Conversation</a>
               </Button>
               <Button variant="outline" size="lg" asChild>
-                <a href="#portfolio">See What We Build</a>
+                <a href="/services">Explore services</a>
               </Button>
             </div>
           </div>

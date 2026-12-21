@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   description:
     'See how Webara Studio co-builds SaaS and B2B products: product strategy, design, engineering, and AI automations with transparent retainers.',
   alternates: {
-    canonical: 'https://webarastudio.com/services',
+    canonical: 'https://www.webarastudio.com/services',
   },
   openGraph: {
     title: 'SaaS & B2B Services | Webara Studio',
     description:
       'From MVP to growth: strategy, UX, engineering, and AI automations built in partnership.',
-    url: 'https://webarastudio.com/services',
+    url: 'https://www.webarastudio.com/services',
     type: 'article',
   },
 };
@@ -70,7 +70,7 @@ export default function ServicesPage() {
                 <Link href="/#contact">Get a project quote</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="/#portfolio">See recent launches</Link>
+                <Link href="/case-studies">Check case study publication status</Link>
               </Button>
             </div>
           </section>
