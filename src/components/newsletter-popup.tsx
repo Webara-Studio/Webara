@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useState, useEffect, useCallback } from 'react';
 import { X, Mail, ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
 
@@ -11,12 +12,21 @@ const DISMISS_DURATION = 7 * 24 * 60 * 60 * 1000; // 7 days before showing again
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export function NewsletterPopup() {
+  const pathname = usePathname();
+  // Long-form case studies use their own project CTA.
+  const isCaseStudyRoute =
+    pathname === '/case-studies' || Boolean(pathname?.startsWith('/case-studies/'));
   const [isOpen, setIsOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
+    if (isCaseStudyRoute) {
+      setIsOpen(false);
+      return;
+    }
+
     // Don't show if already subscribed
     if (localStorage.getItem(SUBSCRIBED_KEY)) return;
 
@@ -29,7 +39,7 @@ export function NewsletterPopup() {
     }, SHOW_DELAY);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [isCaseStudyRoute]);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
@@ -69,7 +79,7 @@ export function NewsletterPopup() {
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || isCaseStudyRoute) return null;
 
   return (
     <>
