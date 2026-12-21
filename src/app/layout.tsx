@@ -13,7 +13,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://webarastudio.com'),
+  metadataBase: new URL('https://www.webarastudio.com'),
   title: {
     default: 'Webara Studio | SaaS & B2B Product Partner',
     template: '%s | Webara Studio',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description:
     'Webara Studio co-builds SaaS and B2B products with transparent retainers, shared IP, and enterprise delivery—launch faster with a partner who ships.',
   alternates: {
-    canonical: 'https://webarastudio.com',
+    canonical: 'https://www.webarastudio.com',
   },
   robots: {
     index: true,
@@ -37,12 +37,12 @@ export const metadata: Metadata = {
     'startup product studio',
     'collaborative product development',
   ],
-  authors: [{ name: 'Webara Studio', url: 'https://webarastudio.com' }],
+  authors: [{ name: 'Webara Studio', url: 'https://www.webarastudio.com' }],
   creator: 'Webara Studio',
   publisher: 'Webara Studio',
   openGraph: {
     type: 'website',
-    url: 'https://webarastudio.com',
+    url: 'https://www.webarastudio.com',
     title: 'Webara Studio | SaaS & B2B Product Partner',
     description:
       'Co-create modern, performant web apps and marketing sites. Transparent retainers, shared IP, and results-focused builds.',

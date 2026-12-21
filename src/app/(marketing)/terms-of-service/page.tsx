@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     'Review the Webara Studio Terms of Service covering use of our website, AI-generated quotes, and project engagements.',
   alternates: {
-    canonical: 'https://webarastudio.com/terms-of-service',
+    canonical: 'https://www.webarastudio.com/terms-of-service',
   },
 };
 

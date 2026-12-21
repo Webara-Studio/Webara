@@ -20,7 +20,6 @@ export function MarketingHeader() {
   const router = useRouter();
 
   const navLinks = [
-    { href: '/#portfolio', label: 'Portfolio' },
     { href: '/#about', label: 'About' },
     { href: '/blog', label: 'Blog' },
     { href: '/case-studies', label: 'Case Studies' },

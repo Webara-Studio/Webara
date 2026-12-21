@@ -3,7 +3,7 @@
 Webara is a full-stack collaboration and quoting platform for the studio’s clients. It combines a marketing site, AI-assisted quote intake, user dashboards, and an internal admin workspace backed by Supabase.
 
 ## Feature Highlights
-- **Marketing experience** – Hero, about, portfolio, testimonials, and CTA sections tailored to the studio’s brand with responsive animations and scroll interactions.
+- **Marketing experience** – Hero and about sections with responsive animations and direct calls to action. Client portfolio and testimonials are withheld until publication permission and proof are confirmed.
 - **AI-assisted quote flow** – Prospect forms feed Genkit flows powered by Google’s Gemini models to generate pricing guidance, collaboration ideas, and optional text-to-speech previews.
 - **Account dashboard** – Authenticated users can review their businesses, recent quotes, AI suggestions, and proposal statuses with modal detail views.
 - **Admin workspace** – Admins see platform metrics, filter collaboration requests, open full quote detail modals, and leave feedback that syncs back to the requester via Supabase.

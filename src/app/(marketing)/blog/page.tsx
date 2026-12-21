@@ -6,13 +6,13 @@ export const metadata: Metadata = {
  description:
    'Read Webara Studio insights on Next.js, SaaS UX, high-converting landing pages, and collaborative product development.',
  alternates: {
-   canonical: 'https://webarastudio.com/blog',
+   canonical: 'https://www.webarastudio.com/blog',
  },
  openGraph: {
    title: 'Webara Studio Blog | Insights on Modern Web & Product Design',
    description:
      'Expert articles on building scalable, conversion-focused digital experiences.',
-   url: 'https://webarastudio.com/blog',
+   url: 'https://www.webarastudio.com/blog',
    type: 'website',
  },
 };

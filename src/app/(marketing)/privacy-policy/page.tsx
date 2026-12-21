@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     'Read the Webara Studio privacy policy to understand how we collect, use, and protect your data.',
   alternates: {
-    canonical: 'https://webarastudio.com/privacy-policy',
+    canonical: 'https://www.webarastudio.com/privacy-policy',
   },
 };
 

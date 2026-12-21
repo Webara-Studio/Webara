@@ -24,7 +24,7 @@ export async function generateMetadata(
    };
  }
 
- const url = `https://webarastudio.com/blog/${post.slug}`;
+ const url = `https://www.webarastudio.com/blog/${post.slug}`;
  const title = `${post.title} | Webara Studio Blog`;
  const description =
    post.summary ||
@@ -92,7 +92,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     notFound();
   }
 
-  const postUrl = `https://webarastudio.com/blog/${post.slug}`;
+  const postUrl = `https://www.webarastudio.com/blog/${post.slug}`;
   const blogPostingJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',

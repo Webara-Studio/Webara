@@ -96,8 +96,8 @@ export function AboutSection() {
                   Read our latest insights
                 </Link>
                 <span className="text-background/40">•</span>
-                <Link href="/#portfolio" className="underline hover:text-primary">
-                  See recent launches
+                <Link href="/case-studies" className="underline hover:text-primary">
+                  Case-study policy
                 </Link>
                 <span className="text-background/40">•</span>
                 <Link href="/#contact" className="underline hover:text-primary">
