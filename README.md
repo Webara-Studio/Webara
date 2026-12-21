@@ -15,7 +15,7 @@ Webara is a full-stack collaboration and quoting platform for the studio’s cli
 - **Styling:** Tailwind CSS, shadcn/ui, Radix UI, Lucide, class-variance-authority
 - **Auth:** Supabase Auth
 - **Data:** Supabase (Postgres, Row Level Security, Edge Functions-ready API routes)
-- **AI:** Genkit with `@genkit-ai/googleai` to reach Gemini 2.5 Flash + Flash Preview TTS
+- **AI:** Genkit with `@genkit-ai/google-genai` for Gemini generation and speech
 - **Tooling:** Turbopack dev server, ESLint (`next lint`), `tsc --noEmit`, PostCSS, dotenv
 
 ## Environment Setup

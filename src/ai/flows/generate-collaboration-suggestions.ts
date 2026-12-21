@@ -26,6 +26,7 @@ export type CollaborationSuggestionsInput = z.infer<
 const CollaborationSuggestionsOutputSchema = z.object({
   suggestions: z
     .array(z.string())
+    .max(10, 'Return no more than 10 collaboration suggestions.')
     .describe('A list of suggested collaboration models.'),
 });
 export type CollaborationSuggestionsOutput = z.infer<
@@ -47,7 +48,7 @@ const prompt = ai.definePrompt({
 Project Requirements: {{{projectRequirements}}}
 Collaboration Preferences: {{{collaborationPreferences}}}
 
-Consider options like 'free site for 20% of revenues' or 'price per lead'. Tailor the advice based on the project's scope and the user's specific requirements. Provide suggestions that are creative and mutually beneficial.
+Consider options like 'free site for 20% of revenues' or 'price per lead'. Tailor the advice based on the project's scope and the user's specific requirements. Provide no more than 10 suggestions; keep them creative and mutually beneficial.
 
 Output the suggestions as a numbered list.
 `,
