@@ -15,10 +15,7 @@ const websiteJsonLd = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: 'Webara Studio | SaaS & B2B Product Partner',
-    template: '%s | Webara Studio',
-  },
+  title: 'Webara Studio | SaaS & B2B Product Partner',
   description:
     'Webara Studio co-builds SaaS and B2B products with transparent retainers, shared IP, and enterprise delivery—launch faster with a partner who ships.',
   alternates: {
