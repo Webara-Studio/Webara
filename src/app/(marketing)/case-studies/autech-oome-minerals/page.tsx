@@ -99,12 +99,12 @@ export default function AutechOomeMineralsCaseStudyPage() {
                 </Link>
                 <a
                   className={styles.secondaryAction}
-                  href="https://app.autech.webarastudio.com/"
+                  href="https://autech.webarastudio.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Autech workspace <ArrowUpRight aria-hidden="true" size={16} />
-                  <span className={styles.accessNote}>Sign-in required</span>
+                  Autech website <ArrowUpRight aria-hidden="true" size={16} />
+                  <span className={styles.accessNote}>Public landing page</span>
                 </a>
               </div>
             </div>
