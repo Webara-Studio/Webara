@@ -50,12 +50,6 @@ export function HowItWorksSection() {
               profit-share—unlocking project discounts all the way to 100% off.
               It’s a collaborative model where success is shared.
             </p>
-            <div className="rounded-lg border border-primary/10 bg-primary/5 p-6 text-sm text-primary dark:text-primary-foreground">
-              <strong className="block text-base font-semibold">
-                How commercial terms are set
-              </strong>
-              Any discount, revenue-share rate, and code/IP terms are documented in the written agreement for each engagement; revenue outcomes are not guaranteed.
-            </div>
             <div className="flex flex-wrap gap-4">
               <Button size="lg" asChild>
                 <a href="#contact">Start a Conversation</a>
