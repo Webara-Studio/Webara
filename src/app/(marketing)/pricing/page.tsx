@@ -9,14 +9,14 @@ import { Check } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Pricing | Webara Studio',
   description:
-    'Transparent pricing options for SaaS and B2B builds: fixed-scope MVPs, retainers, and profit-share partnerships with shared IP.',
+    'Websites from GHS 4,000, custom apps from GHS 8,000, a GHS 1,500 audit, and monthly care at GHS 300 or GHS 600.',
   alternates: {
     canonical: 'https://www.webarastudio.com/pricing',
   },
   openGraph: {
     title: 'Pricing | Webara Studio',
     description:
-      'Choose fixed-scope MVPs, retainers, or profit-share partnerships for your SaaS and B2B projects.',
+      'Clear starting prices for website launches, custom apps, audits and monthly care, alongside flexible engagement models.',
     url: 'https://www.webarastudio.com/pricing',
     type: 'article',
   },
@@ -58,6 +58,45 @@ const tiers = [
   },
 ];
 
+const servicePrices = [
+  {
+    name: 'Website launch',
+    price: 'From GHS 4,000',
+    description:
+      'A professional, mobile-ready website, professional email set-up, contact form, basic SEO, training and 30 days of support after launch.',
+  },
+  {
+    name: 'Full website audit',
+    price: 'GHS 1,500',
+    description:
+      'A speed, usability and SEO/GEO review with a plain-English, fix-first action plan.',
+  },
+  {
+    name: 'Web apps',
+    price: 'From GHS 8,000',
+    description:
+      'Custom software is scoped around the workflow, records, access rules and integrations you need.',
+  },
+  {
+    name: 'Website care',
+    price: 'GHS 300 / GHS 600 per month',
+    description:
+      'Two monthly care levels. The proposal confirms the coverage before work begins.',
+  },
+  {
+    name: 'Stores and bookings',
+    price: 'Quoted to scope',
+    description:
+      'Catalogues, checkout, stock, availability and booking rules affect the size of the build.',
+  },
+  {
+    name: 'Extra pages or languages',
+    price: 'Quoted to scope',
+    description:
+      'Additional pages and languages are priced against the agreed requirements.',
+  },
+];
+
 export default function PricingPage() {
   return (
     <div className="flex min-h-dvh flex-col bg-background">
@@ -79,6 +118,31 @@ export default function PricingPage() {
                 <Link href="/services">See services</Link>
               </Button>
             </div>
+          </section>
+
+          <section aria-labelledby="service-prices-title" className="space-y-6">
+            <div className="mx-auto max-w-3xl space-y-3 text-center">
+              <h2 id="service-prices-title" className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">
+                Website and software starting prices
+              </h2>
+              <p className="text-base text-foreground/80 sm:text-lg">
+                These are service starting points. The Launch, Partner and Profit-Share cards below explain how an engagement can be structured; the final project quote follows the agreed scope.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {servicePrices.map((item) => (
+                <Card key={item.name} className="h-full">
+                  <CardHeader>
+                    <CardTitle className="text-xl font-semibold">{item.name}</CardTitle>
+                    <div className="text-lg font-bold text-primary">{item.price}</div>
+                    <CardDescription>{item.description}</CardDescription>
+                  </CardHeader>
+                </Card>
+              ))}
+            </div>
+            <p className="mx-auto max-w-4xl text-center text-sm text-muted-foreground">
+              A 50% deposit starts a website project, with the balance due before launch. Ghana-based clients can pay by MoMo; exact payment details are confirmed before work begins.
+            </p>
           </section>
 
           <section className="grid gap-6 lg:grid-cols-3">

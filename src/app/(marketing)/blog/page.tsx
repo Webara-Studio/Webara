@@ -1,76 +1,88 @@
-
 import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
- title: 'Blog | Webara Studio Insights on Modern Web, SaaS, and Product Design',
- description:
-   'Read Webara Studio insights on Next.js, SaaS UX, high-converting landing pages, and collaborative product development.',
- alternates: {
-   canonical: 'https://www.webarastudio.com/blog',
- },
- openGraph: {
-   title: 'Webara Studio Blog | Insights on Modern Web & Product Design',
-   description:
-     'Expert articles on building scalable, conversion-focused digital experiences.',
-   url: 'https://www.webarastudio.com/blog',
-   type: 'website',
- },
-};
-
-// src/app/blog/page.tsx
 import { MarketingHeader } from '@/components/layout/marketing-header';
 import { Footer } from '@/components/layout/footer';
-import { blogPosts, type BlogPost } from '@/lib/blog-posts';
+import { getPublishedPosts } from '@/lib/blog-posts';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
+export const metadata: Metadata = {
+  title: 'Web design in Ghana, website costs and product notes | Webara Studio',
+  description:
+    'Practical guidance on website costs, web design and custom software in Ghana, alongside first-hand notes from projects built by Webara Studio.',
+  alternates: {
+    canonical: 'https://www.webarastudio.com/blog',
+  },
+  openGraph: {
+    title: 'Webara Studio Notes | Web design and software in Ghana',
+    description:
+      'Plain advice on website pricing, customer conversion and software shaped around real Ghanaian operations.',
+    url: 'https://www.webarastudio.com/blog',
+    type: 'website',
+  },
+};
+
+function formatPublicationDate(date: string): string {
+  return new Date(`${date}T12:00:00.000Z`).toLocaleDateString('en-GB', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'Africa/Accra',
+  });
+}
+
 export default function BlogPage() {
+  const posts = getPublishedPosts();
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <MarketingHeader />
       <main className="flex-1 py-12 sm:py-16 md:py-20">
         <div className="container mx-auto max-w-5xl px-4">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl font-headline">From the Blog</h1>
-            <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-              Insights, tutorials, and thoughts on modern web design and development.
+          <header className="mb-12 text-center">
+            <h1 className="font-headline text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
+              Webara Studio notes
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+              Practical advice on website cost, web design and custom software, grounded in the work we do in Ghana.
             </p>
-          </div>
+          </header>
 
-          <div className="grid gap-8">
-            {blogPosts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`} passHref>
-                <Card className="group grid md:grid-cols-3 overflow-hidden transition-shadow hover:shadow-lg">
-                  <div className="md:col-span-1 relative h-60 md:h-full">
-                     <Image
+          <div className="grid gap-8" aria-label="Webara Studio articles">
+            {posts.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="group block">
+                <Card className="grid overflow-hidden transition-shadow hover:shadow-lg md:grid-cols-3">
+                  <div className="relative h-60 md:col-span-1 md:h-full">
+                    <Image
                       src={post.imageUrl}
-                      alt={post.title}
+                      alt={post.imageAlt}
                       fill
+                      sizes="(max-width: 767px) 100vw, 320px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      data-ai-hint={post.imageHint}
                     />
                   </div>
                   <div className="md:col-span-2">
                     <CardHeader>
-                      <Badge variant="secondary" className="w-fit mb-2">
-                        {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                      <Badge variant="secondary" className="mb-2 w-fit">
+                        <time dateTime={post.date}>{formatPublicationDate(post.date)}</time>
                       </Badge>
-                      <CardTitle className="text-2xl font-bold group-hover:text-primary transition-colors">
+                      <CardTitle className="text-2xl font-bold transition-colors group-hover:text-primary">
                         {post.title}
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <CardDescription className="mb-4 line-clamp-3">{post.summary}</CardDescription>
-                       <div className="flex items-center justify-between">
-                         <div className="text-sm text-muted-foreground">By {post.author}</div>
-                         <div className="flex items-center gap-2 text-sm font-semibold text-primary">
-                          Read More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </div>
-                       </div>
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-sm text-muted-foreground">By {post.author}</span>
+                        <span className="flex items-center gap-2 text-sm font-semibold text-primary">
+                          Read article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </div>
                     </CardContent>
                   </div>
                 </Card>
