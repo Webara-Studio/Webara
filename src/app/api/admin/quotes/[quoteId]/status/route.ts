@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
-import { type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
+import type { SupabaseSchemaName } from '@/lib/supabase/schema';
 import { getAdminSupabaseContext } from '@/lib/admin-auth';
 
-type TypedClient = SupabaseClient<Database>;
+type TypedClient = SupabaseClient<Database, SupabaseSchemaName>;
 type QuoteRow = Database['public']['Tables']['quotes']['Row'];
 type QuoteStatus = QuoteRow['status'];
 

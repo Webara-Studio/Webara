@@ -524,4 +524,5 @@ export interface Database {
       [_ in never]: never
     }
   }
+  webara: Database['public']
 }

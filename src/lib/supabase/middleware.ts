@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import type { Database } from '@/lib/database.types';
+import { getSupabaseSchema, type SupabaseSchemaName } from '@/lib/supabase/schema';
 
 export async function updateSession(request: NextRequest) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -14,7 +15,8 @@ export async function updateSession(request: NextRequest) {
 
   let response = NextResponse.next({ request });
 
-  const supabase = createServerClient<Database>(supabaseUrl, supabaseKey, {
+  const supabase = createServerClient<Database, SupabaseSchemaName>(supabaseUrl, supabaseKey, {
+    db: { schema: getSupabaseSchema() },
     cookies: {
       getAll() {
         return request.cookies.getAll();
