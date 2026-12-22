@@ -2,8 +2,9 @@ import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
+import { getSupabaseSchema, type SupabaseSchemaName } from '@/lib/supabase/schema';
 
-export async function createServerSupabaseClient(): Promise<SupabaseClient<Database>> {
+export async function createServerSupabaseClient(): Promise<SupabaseClient<Database, SupabaseSchemaName>> {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey =
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
@@ -17,7 +18,8 @@ export async function createServerSupabaseClient(): Promise<SupabaseClient<Datab
 
   const cookieStore = await cookies();
 
-  return createServerClient<Database>(supabaseUrl, supabaseKey, {
+  return createServerClient<Database, SupabaseSchemaName>(supabaseUrl, supabaseKey, {
+    db: { schema: getSupabaseSchema() },
     cookies: {
       getAll() {
         return cookieStore.getAll();

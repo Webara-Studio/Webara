@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
+import { getSupabaseSchema, type SupabaseSchemaName } from '@/lib/supabase/schema';
 
 export function createAdminSupabaseClient() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -11,7 +12,8 @@ export function createAdminSupabaseClient() {
     );
   }
 
-  return createClient<Database>(supabaseUrl, serviceRoleKey, {
+  return createClient<Database, SupabaseSchemaName>(supabaseUrl, serviceRoleKey, {
+    db: { schema: getSupabaseSchema() },
     auth: {
       autoRefreshToken: false,
       persistSession: false,
